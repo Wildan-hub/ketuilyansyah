@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pendaftaran Futsal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="min-h-screen bg-slate-100 text-slate-800 font-sans">
+    <!-- Toast notifikasi -->
+    <div
+      id="toast"
+      class="fixed right-4 top-4 z-50 hidden max-w-sm rounded-xl border px-4 py-3 text-sm font-semibold shadow-xl"
+    ></div>
+
+    <!-- Header -->
+    <header
+      class="bg-gradient-to-r from-emerald-700 to-teal-600 text-white shadow-lg"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex items-center gap-4"
+      >
+        <div
+          class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/30 text-2xl"
+        >
+          ⚽
+        </div>
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Pendaftaran Futsal
+          </h1>
+          <p class="text-emerald-100 text-sm mt-1">
+            Daftarkan timmu dan amankan jadwal lapangan.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 -mt-4">
+      <!-- Statistik -->
+      <section class="grid grid-cols-2 gap-3 sm:grid-cols-4 mb-6">
+        <div class="rounded-2xl bg-white p-4 shadow ring-1 ring-slate-200">
+          <p
+            class="text-xs font-semibold uppercase tracking-wide text-slate-500"
+          >
+            Total Tim
+          </p>
+          <p id="statTotal" class="mt-1 text-2xl font-extrabold text-slate-900">
+            0
+          </p>
+        </div>
+        <div class="rounded-2xl bg-white p-4 shadow ring-1 ring-slate-200">
+          <p
+            class="text-xs font-semibold uppercase tracking-wide text-slate-500"
+          >
+            Menunggu
+          </p>
+          <p
+            id="statMenunggu"
+            class="mt-1 text-2xl font-extrabold text-amber-600"
+          >
+            0
+          </p>
+        </div>
+        <div class="rounded-2xl bg-white p-4 shadow ring-1 ring-slate-200">
+          <p
+            class="text-xs font-semibold uppercase tracking-wide text-slate-500"
+          >
+            Diterima
+          </p>
+          <p
+            id="statDiterima"
+            class="mt-1 text-2xl font-extrabold text-emerald-600"
+          >
+            0
+          </p>
+        </div>
+        <div class="rounded-2xl bg-white p-4 shadow ring-1 ring-slate-200">
+          <p
+            class="text-xs font-semibold uppercase tracking-wide text-slate-500"
+          >
+            Ditolak
+          </p>
+          <p id="statDitolak" class="mt-1 text-2xl font-extrabold text-red-600">
+            0
+          </p>
+        </div>
+      </section>
+
+      <div class="grid gap-8 lg:grid-cols-5">
+        <!-- Form -->
+        <section class="lg:col-span-2">
+          <form
+            id="formDaftar"
+            class="rounded-2xl bg-white shadow-xl ring-1 ring-slate-200 overflow-hidden"
+          >
+            <div
+              class="flex items-center justify-between border-b border-slate-100 px-6 py-5"
+            >
+              <div>
+                <h2 id="formTitle" class="text-lg font-bold text-slate-900">
+                  Formulir Pendaftaran
+                </h2>
+                <p class="text-sm text-slate-500 mt-1">
+                  Lengkapi data di bawah ini dengan benar.
+                </p>
+              </div>
+              <button
+                type="button"
+                id="btnBatalEdit"
+                class="hidden rounded-md bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-200"
+              >
+                Batal Edit
+              </button>
+            </div>
+
+            <div class="space-y-4 px-6 py-6">
+              <div>
+                <label
+                  for="nama"
+                  class="block text-sm font-semibold text-slate-700 mb-1.5"
+                  >Nama Lengkap</label
+                >
+                <input
+                  type="text"
+                  id="nama"
+                  required
+                  placeholder="Contoh: Andi Pratama"
+                  class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
+                />
+              </div>
+
+              <div>
+                <label
+                  for="nama_tim"
+                  class="block text-sm font-semibold text-slate-700 mb-1.5"
+                  >Nama Tim</label
+                >
+                <input
+                  type="text"
+                  id="nama_tim"
+                  required
+                  placeholder="Contoh: Garuda FC"
+                  class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
+                />
+              </div>
+
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label
+                    for="no_hp"
+                    class="block text-sm font-semibold text-slate-700 mb-1.5"
+                    >No. HP / WhatsApp</label
+                  >
+                  <input
+                    type="tel"
+                    id="no_hp"
+                    required
+                    placeholder="08xxxxxxxxxx"
+                    class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="email"
+                    class="block text-sm font-semibold text-slate-700 mb-1.5"
+                    >Email</label
+                  >
+                  <input
+                    type="email"
+                    id="email"
+                    required
+                    placeholder="nama@email.com"
+                    class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  for="tanggal"
+                  class="block text-sm font-semibold text-slate-700 mb-1.5"
+                  >Tanggal Main</label
+                >
+                <input
+                  type="date"
+                  id="tanggal"
+                  required
+                  class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
+                />
+              </div>
+
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label
+                    for="jam"
+                    class="block text-sm font-semibold text-slate-700 mb-1.5"
+                    >Jam Lapangan</label
+                  >
+                  <select
+                    id="jam"
+                    required
+                    class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
+                  >
+                    <option value="19:00 - 20:00">19:00 - 20:00</option>
+                    <option value="20:00 - 21:00">20:00 - 21:00</option>
+                    <option value="21:00 - 22:00">21:00 - 22:00</option>
+                  </select>
+                </div>
+                <div>
+                  <label
+                    for="kategori"
+                    class="block text-sm font-semibold text-slate-700 mb-1.5"
+                    >Kategori</label
+                  >
+                  <select
+                    id="kategori"
+                    required
+                    class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
+                  >
+                    <option value="Dewasa">Dewasa</option>
+                    <option value="Remaja">Remaja</option>
+                    <option value="Anak-anak">Anak-anak</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label
+                  for="jumlah_pemain"
+                  class="block text-sm font-semibold text-slate-700 mb-1.5"
+                  >Jumlah Pemain</label
+                >
+                <input
+                  type="number"
+                  id="jumlah_pemain"
+                  min="1"
+                  max="30"
+                  value="10"
+                  required
+                  class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
+                />
+              </div>
+
+              <button
+                type="submit"
+                id="btnSubmit"
+                class="w-full rounded-lg bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-200 transition hover:bg-emerald-700 focus:outline-none focus:ring-4 focus:ring-emerald-200"
+              >
+                Kirim Pendaftaran
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Daftar -->
+        <section class="lg:col-span-3">
+          <div
+            class="rounded-2xl bg-white shadow-xl ring-1 ring-slate-200 overflow-hidden"
+          >
+            <div
+              class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-6 py-5"
+            >
+              <div>
+                <h2 class="text-lg font-bold text-slate-900">
+                  Daftar Pendaftar
+                </h2>
+                <p class="text-sm text-slate-500 mt-1">
+                  Data tersimpan di browser (localStorage).
+                </p>
+              </div>
+              <div class="flex items-center gap-2">
+                <input
+                  type="search"
+                  id="cari"
+                  placeholder="Cari tim / nama..."
+                  class="w-44 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
+                />
+                <button
+                  type="button"
+                  id="btnHapusSemua"
+                  class="rounded-lg bg-red-50 px-3 py-2 text-xs font-bold text-red-700 hover:bg-red-100"
+                >
+                  Hapus Semua
+                </button>
+              </div>
+            </div>
+
+            <div id="tabelWrapper" class="overflow-x-auto"></div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="mt-10 pb-6 text-center text-xs text-slate-400">
+        Pendaftaran Futsal · HTML + Tailwind CSS + JavaScript (tanpa PHP)
+      </footer>
+    </main>
+
+    <script>
+      const KUNCI = "pendaftaran_futsal";
+      const $ = (id) => document.getElementById(id);
+      let daftar = [];
+      let editingId = null;
+
+      // --- Data awal (hanya untuk contoh, dihapus dengan "Hapus Semua") ---
+      const contoh = [
+        {
+          id: 1,
+          nama: "Andi Pratama",
+          nama_tim: "Garuda FC",
+          no_hp: "081234567890",
+          email: "andi@example.com",
+          tanggal: "2026-12-05",
+          jam: "19:00 - 20:00",
+          kategori: "Dewasa",
+          jumlah_pemain: 10,
+          status: "Menunggu",
+          created_at: new Date().toISOString(),
+        },
+        {
+          id: 2,
+          nama: "Budi Santoso",
+          nama_tim: "Persija Muda",
+          no_hp: "085678901234",
+          email: "budi@example.com",
+          tanggal: "2026-12-06",
+          jam: "20:00 - 21:00",
+          kategori: "Remaja",
+          jumlah_pemain: 8,
+          status: "Diterima",
+          created_at: new Date().toISOString(),
+        },
+      ];
+
+      function muat() {
+        try {
+          const simpan = localStorage.getItem(KUNCI);
+          daftar = simpan ? JSON.parse(simpan) : [...contoh];
+        } catch (e) {
+          daftar = [...contoh];
+        }
+        if (!Array.isArray(daftar)) daftar = [];
+      }
+
+      function simpan() {
+        localStorage.setItem(KUNCI, JSON.stringify(daftar));
+      }
+
+      function escapeHtml(teks) {
+        return String(teks).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#039;",
+            })[c],
+        );
+      }
+
+      function toast(pesan, sukses = true) {
+        const el = $("toast");
+        el.textContent = (sukses ? "✅ " : "⚠️ ") + pesan;
+        el.className =
+          "fixed right-4 top-4 z-50 max-w-sm rounded-xl border px-4 py-3 text-sm font-semibold shadow-xl " +
+          (sukses
+            ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+            : "border-red-200 bg-red-50 text-red-800");
+        el.classList.remove("hidden");
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+      }
+
+      function tanggalIndo(tgl) {
+        const d = new Date(tgl + "T00:00:00");
+        return isNaN(d)
+          ? tgl
+          : d.toLocaleDateString("id-ID", {
+              day: "2-digit",
+              month: "short",
+              year: "numeric",
+            });
+      }
+
+      function badge(status) {
+        const warna =
+          status === "Diterima"
+            ? "bg-emerald-100 text-emerald-700"
+            : status === "Ditolak"
+              ? "bg-red-100 text-red-700"
+              : "bg-amber-100 text-amber-700";
+        return `<span class="inline-block whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-bold ${warna}">${escapeHtml(status)}</span>`;
+      }
+
+      function render() {
+        const cari = $("cari").value.trim().toLowerCase();
+        const tampil = daftar.filter((d) =>
+          (d.nama_tim + " " + d.nama).toLowerCase().includes(cari),
+        );
+
+        $("statTotal").textContent = daftar.length;
+        $("statMenunggu").textContent = daftar.filter(
+          (d) => d.status === "Menunggu",
+        ).length;
+        $("statDiterima").textContent = daftar.filter(
+          (d) => d.status === "Diterima",
+        ).length;
+        $("statDitolak").textContent = daftar.filter(
+          (d) => d.status === "Ditolak",
+        ).length;
+
+        if (tampil.length === 0) {
+          $("tabelWrapper").innerHTML = `
+                    <div class="px-6 py-16 text-center">
+                        <div class="text-4xl">📋</div>
+                        <p class="mt-3 text-sm font-semibold text-slate-600">${cari ? "Tidak ada hasil pencarian." : "Belum ada pendaftaran."}</p>
+                        <p class="mt-1 text-xs text-slate-400">Isi formulir di samping untuk menambahkan data.</p>
+                    </div>`;
+          return;
+        }
+
+        $("tabelWrapper").innerHTML = `
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+                        <tr>
+                            <th class="px-6 py-3 font-semibold">Tim / Penanggung Jawab</th>
+                            <th class="px-4 py-3 font-semibold">Jadwal</th>
+                            <th class="px-4 py-3 font-semibold">Pemain</th>
+                            <th class="px-4 py-3 font-semibold">Status</th>
+                            <th class="px-6 py-3 text-right font-semibold">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        ${tampil
+                          .map(
+                            (d) => `
+                            <tr class="hover:bg-slate-50/70 transition">
+                                <td class="px-6 py-4">
+                                    <p class="font-semibold text-slate-900">${escapeHtml(d.nama_tim)}</p>
+                                    <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(d.nama)}</p>
+                                    <p class="text-xs text-slate-400 mt-0.5">${escapeHtml(d.no_hp)} · ${escapeHtml(d.email)}</p>
+                                </td>
+                                <td class="px-4 py-4 whitespace-nowrap">
+                                    <p class="font-medium text-slate-700">${escapeHtml(tanggalIndo(d.tanggal))}</p>
+                                    <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(d.jam)}</p>
+                                    <p class="text-xs text-slate-400 mt-0.5">${escapeHtml(d.kategori)}</p>
+                                </td>
+                                <td class="px-4 py-4 text-center font-semibold text-slate-700">${Number(d.jumlah_pemain)}</td>
+                                <td class="px-4 py-4">${badge(d.status)}</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center justify-end gap-2 whitespace-nowrap text-xs font-semibold">
+                                        <button type="button" onclick="ubahStatus(${d.id}, 'Diterima')" class="rounded-md bg-emerald-50 px-2.5 py-1.5 text-emerald-700 hover:bg-emerald-100">Terima</button>
+                                        <button type="button" onclick="ubahStatus(${d.id}, 'Ditolak')" class="rounded-md bg-amber-50 px-2.5 py-1.5 text-amber-700 hover:bg-amber-100">Tolak</button>
+                                        <button type="button" onclick="editData(${d.id})" class="rounded-md bg-blue-50 px-2.5 py-1.5 text-blue-700 hover:bg-blue-100">Edit</button>
+                                        <button type="button" onclick="hapusData(${d.id})" class="rounded-md bg-red-50 px-2.5 py-1.5 text-red-700 hover:bg-red-100">Hapus</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        `,
+                          )
+                          .join("")}
+                    </tbody>
+                </table>`;
+      }
+
+      function resetForm() {
+        $("formDaftar").reset();
+        $("jumlah_pemain").value = 10;
+        editingId = null;
+        $("formTitle").textContent = "Formulir Pendaftaran";
+        $("btnSubmit").textContent = "Kirim Pendaftaran";
+        $("btnBatalEdit").classList.add("hidden");
+      }
+
+      $("formDaftar").addEventListener("submit", (ev) => {
+        ev.preventDefault();
+
+        const data = {
+          nama: $("nama").value.trim(),
+          nama_tim: $("nama_tim").value.trim(),
+          no_hp: $("no_hp").value.trim(),
+          email: $("email").value.trim(),
+          tanggal: $("tanggal").value,
+          jam: $("jam").value,
+          kategori: $("kategori").value,
+          jumlah_pemain: Number($("jumlah_pemain").value),
+        };
+
+        if (
+          !data.nama ||
+          !data.nama_tim ||
+          !data.no_hp ||
+          !data.email ||
+          !data.tanggal
+        ) {
+          toast("Semua field wajib diisi.", false);
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+          toast("Format email tidak valid.", false);
+          return;
+        }
+        if (data.jumlah_pemain < 1 || data.jumlah_pemain > 30) {
+          toast("Jumlah pemain harus 1 - 30.", false);
+          return;
+        }
+
+        if (editingId !== null) {
+          const index = daftar.findIndex((d) => d.id === editingId);
+          if (index !== -1) daftar[index] = { ...daftar[index], ...data };
+          toast("Data berhasil diperbarui.");
+        } else {
+          daftar.unshift({
+            ...data,
+            id: Date.now(),
+            status: "Menunggu",
+            created_at: new Date().toISOString(),
+          });
+          toast("Pendaftaran berhasil disimpan.");
+        }
+
+        simpan();
+        resetForm();
+        render();
+      });
+
+      function ubahStatus(id, status) {
+        const item = daftar.find((d) => d.id === id);
+        if (!item) return;
+        item.status = status;
+        simpan();
+        render();
+        toast("Status diperbarui menjadi " + status + ".");
+      }
+
+      function editData(id) {
+        const item = daftar.find((d) => d.id === id);
+        if (!item) return;
+        editingId = id;
+        $("nama").value = item.nama;
+        $("nama_tim").value = item.nama_tim;
+        $("no_hp").value = item.no_hp;
+        $("email").value = item.email;
+        $("tanggal").value = item.tanggal;
+        $("jam").value = item.jam;
+        $("kategori").value = item.kategori;
+        $("jumlah_pemain").value = item.jumlah_pemain;
+        $("formTitle").textContent = "Edit Pendaftaran";
+        $("btnSubmit").textContent = "Simpan Perubahan";
+        $("btnBatalEdit").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function hapusData(id) {
+        if (!confirm("Yakin hapus pendaftaran ini?")) return;
+        daftar = daftar.filter((d) => d.id !== id);
+        simpan();
+        render();
+        toast("Data dihapus.");
+      }
+
+      $("btnBatalEdit").addEventListener("click", resetForm);
+      $("cari").addEventListener("input", render);
+      $("btnHapusSemua").addEventListener("click", () => {
+        if (!confirm("Yakin hapus SEMUA data pendaftaran?")) return;
+        daftar = [];
+        simpan();
+        render();
+        toast("Semua data dihapus.");
+      });
+
+      // Set tanggal minimum hari ini
+      $("tanggal").min = new Date().toISOString().split("T")[0];
+
+      muat();
+      render();
+    </script>
+  </body>
+</html>
